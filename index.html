@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI video guide</title>
+<meta name="claude:search" content="A searchable reference library for making AI and edited short videos: ready-to-copy prompts for Google Flow/Veo, Kling, Runway, Sora, Higgsfield, Hailuo, Luma, Pika, Midjourney, Flora and Claude, plus camera angles and moves and editing motions. Every card has a looping animated preview of the shot, transition or effect and a Copy button. Dark editing-suite look with tabs, search and filter chips, like a prompt library or shot glossary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17121c;--bg2:#1e1724;--panel:#251d2c;--line:#3a2f44;--ink:#f6f1f8;--mute:#bcb0c7;--acc:#ff6a4d;--mint:#8fe3cf;--lilac:#c9a8ff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:var(--mint)}
+button,input,select{font:inherit;color:inherit}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1360px;margin:0 auto}
+header.band{padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(18px,2.5vw,32px);background:linear-gradient(180deg,#221827,#17121c)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,3vw,44px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--mute);max-width:46ch;margin:14px 0 20px;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none}
+.stats b{display:block;font:800 clamp(30px,3.6vw,42px)/1 'Inter Tight',sans-serif;color:var(--ink)}
+.stats span{color:var(--mute);font-size:14px}
+.stats li:first-child b{color:var(--acc)}
+.heroCv{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);background:#000}
+.heroCv canvas{display:block;width:100%;aspect-ratio:16/10}
+.heroCv figcaption{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.heroCv figcaption span{background:rgba(15,11,19,.72);padding:5px 10px;border-radius:99px}
+nav.bar{position:sticky;top:0;z-index:5;background:rgba(23,18,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;padding:10px 16px;border-radius:99px;min-height:44px;display:flex;align-items:center;gap:8px}
+.tabs a small{font-weight:500;opacity:.8}
+.tabs a[aria-current=page]{background:var(--ink);color:#17121c}
+.tools{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;min-height:44px;padding:10px 14px 10px 40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:16px}
+.search svg{position:absolute;left:13px;top:13px;opacity:.6}
+select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:16px;max-width:100%}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--mute)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:thin}
+.chips button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:14px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips button span{opacity:.75;font-weight:500;margin-left:4px}
+main.band{padding-top:18px;padding-bottom:60px}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-bottom:14px}
+.note{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mute);font-size:14px;margin-bottom:16px}
+.note b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pv{position:relative;background:#0d0a10;cursor:zoom-in;border:0;padding:0;display:block;width:100%}
+.pv canvas{display:block;width:100%;aspect-ratio:16/10}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:17px;font-weight:700}
+.tg{display:flex;flex-wrap:wrap;gap:5px}
+.tg span{font-size:13px;padding:2px 8px;border-radius:99px;background:#2f2538;color:var(--mute)}
+.tg span.t{background:rgba(255,106,77,.16);color:#ffb3a3}
+.tg span.m{background:rgba(143,227,207,.12);color:var(--mint)}
+.cb p{margin:0;font-size:15px;color:var(--mute)}
+.cb p b{color:var(--ink);font-weight:600}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#1a1420;border:1px solid var(--line);border-radius:10px;padding:10px;color:#eadff0;max-height:9.2em;overflow:hidden;position:relative}
+.x{font-size:13px;color:var(--lilac)}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.row .btn{min-height:40px;font-size:14px}
+.row .cp{background:var(--acc);border-color:var(--acc);color:#fff}
+.more{display:flex;justify-content:center;margin-top:22px}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:0;width:min(920px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(8,5,10,.72)}
+dialog .dv{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+dialog canvas{display:block;width:100%;aspect-ratio:16/10;background:#000}
+dialog .dt{padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:80vh}
+dialog pre{max-height:none}
+dialog .close{position:absolute;right:10px;top:10px;background:rgba(15,11,19,.8);border:0;color:#fff;width:44px;height:44px;border-radius:99px;cursor:pointer;font-size:22px}
+.flow{display:grid;gap:14px;max-width:980px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step i{font:800 15px 'Inter Tight',sans-serif;font-style:normal;color:#17121c;background:var(--mint);border-radius:12px;display:grid;place-items:center;height:52px}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p,.step li{color:var(--mute);margin:0}
+.step ul{margin:6px 0 0;padding-left:18px}
+.spec{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.spec span{background:#2f2538;border-radius:8px;padding:6px 10px;font-size:14px}
+.tbar{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;align-items:center;margin-top:8px;font-size:15px}
+.tbar div{color:var(--mute)}
+footer.band{border-top:1px solid var(--line);padding-top:26px;padding-bottom:40px;color:var(--mute);font-size:14px}
+footer ul{padding-left:18px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}dialog .dv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tbar{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}.step i{width:52px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>AI video guide</h1>
+      <p>Prompts for every major AI video tool, every camera move and every editing motion. Each card shows a moving preview of what you’ll get. Search, filter, copy.</p>
+      <ul class="stats" id="stats"><li><b>…</b><span>prompts</span></li></ul>
+    </div>
+    <figure class="heroCv" style="margin:0"><canvas id="heroCv" width="576" height="360" aria-label="Animated preview: FPV drone flight down a city street to a storefront"></canvas><figcaption><span>City FPV → storefront</span><span>Preview drawn live, not real footage</span></figcaption></figure>
+  </div>
+</header>
+<nav class="bar band" aria-label="Sections">
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <a href="#prompts" data-t="prompts">Prompts <small id="c-prompts"></small></a>
+      <a href="#camera" data-t="camera">Camera &amp; direction <small id="c-camera"></small></a>
+      <a href="#editing" data-t="editing">Editing motions <small id="c-editing"></small></a>
+      <a href="#workflow" data-t="workflow">Workflow</a>
+    </div>
+    <div class="tools" id="toolsRow">
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search: orbit, perfume, whip, FPV…" aria-label="Search cards" autocomplete="off"></label>
+      <select id="cat" aria-label="Category"></select>
+      <button class="btn" id="pause" type="button" aria-pressed="false">Pause previews</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  </div>
+</nav>
+<main class="band">
+  <div class="wrap">
+    <div id="toolNote"></div>
+    <div class="meta"><span id="showing"></span><span id="hint">Tap a preview to open it large.</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn" id="moreBtn" type="button">Show more</button></div>
+    <section id="workflow" hidden>
+      <div class="flow">
+        <div class="step"><i>Idea</i><div><h3>Start with one clear idea and a hook</h3><p>Decide the single thing the viewer should feel or do. Write the first 1.5 seconds first: a bold visual, a question, or a before/after. Claude’s “Hook ideas” and “Reel script” prompts help here.</p></div></div>
+        <div class="step"><i>Shots</i><div><h3>Turn it into a shot list</h3><p>8–10 shots of 1–3 seconds each. For every shot pick a size, an angle and one camera move from the Camera tab. Mix wide, medium and close so cuts feel intentional.</p></div></div>
+        <div class="step"><i>Prompt</i><div><h3>Write a prompt per shot, then generate</h3><p>Keep the product and character description word-for-word the same in every prompt. Generate 2–4 takes per shot and keep the best. Use start/end frames (Flow’s Frames to Video, Kling, Luma keyframes, Pikaframes) when a real product must look exact.</p>
+          <div class="tbar">
+            <b>Exact product</b><div>Start from your own photo as the first frame.</div>
+            <b>Camera presets</b><div>Higgsfield named presets; Hailuo [bracket] commands.</div>
+            <b>Sound in one go</b><div>Veo in Flow and Sora generate audio with the video.</div>
+            <b>Compare models</b><div>Flora runs several models side by side on one canvas.</div>
+            <b>Words and planning</b><div>Claude for scripts, shot lists and prompt rewriting.</div>
+          </div></div></div>
+        <div class="step"><i>Edit</i><div><h3>Assemble on the beat</h3><p>Import the clips into Filmora (or CapCut/Premiere). Add beat markers first, cut on beats, then add the Editing-tab motions: whip and zoom transitions between energetic shots, speed ramps on hero moments, keyframed punch-ins on talking parts, light leaks and grain to make AI footage feel organic. Match colour across clips from different tools.</p></div></div>
+        <div class="step"><i>Sound</i><div><h3>Music, then sound design</h3><p>Pick a track whose drops land where your reveals are. Add whooshes on transitions, a riser into the reveal and an impact on the hit. Duck the music under any voice. End on a beat or a reverb tail, never mid-note.</p></div></div>
+        <div class="step"><i>Text</i><div><h3>Captions that read on mute</h3><p>One to three words at a time, large, high contrast, key word coloured. Keep text inside the Reels safe zone: away from the top bar, the bottom caption area and the right-side buttons.</p></div></div>
+        <div class="step"><i>Export</i><div><h3>Export for Reels</h3><div class="spec"><span>1080 × 1920</span><span>9:16 vertical</span><span>30 fps (or 24/60)</span><span>H.264 MP4, AAC audio</span><span>High bitrate</span><span>Cover frame with title</span></div><p style="margin-top:8px">Check the cover crop: the profile grid shows a cropped version, so keep the title centred. Watch the final file on a phone before posting.</p></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <p><b style="color:var(--ink)">About the counts and accuracy.</b> The numbers above are the real number of distinct cards, not padded to 1,000. Previews are stylised animations drawn live in your browser to show the camera move or effect, not real AI output. Tool features change often; we only used syntax we could check:</p>
+    <ul>
+      <li>Google Flow has no official slash commands. Short lines such as “/city fpv to storefront” work because Veo reads the words. Flow’s real features: Frames to Video, Ingredients to Video, Extend, camera motion/position controls and Scenebuilder (<a href="https://support.google.com/flow/answer/16352836">model table</a>, <a href="https://support.google.com/flow/answer/16935718">editing help</a>).</li>
+      <li>Higgsfield preset names (Dolly In, Crash Zoom In, FPV Drone, Bullet Time, 360 Orbit, Lazy Susan, Eyes In, Robot Arm) come from its <a href="https://higgsfield.ai/camera-controls">camera controls page</a>.</li>
+      <li>Hailuo bracket commands apply to its Director models. Pikaffects and Pikaframes are menu features.</li>
+    </ul>
+  </div>
+</footer>
+<dialog id="dlg" aria-label="Preview">
+  <div style="position:relative">
+    <button class="close" id="dlgX" type="button" aria-label="Close">×</button>
+    <div class="dv"><div><canvas id="dlgCv" width="864" height="540"></canvas></div><div class="dt" id="dlgT"></div></div>
+  </div>
+</dialog>
+<script src="js/engine.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/editing.js"></script>
+<script src="js/prompts.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const store = { get(k, d) { try { const v = localStorage.getItem('vg-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('vg-' + k, JSON.stringify(v)); } catch (e) {} } };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P = window.PROMPTS, C = window.CAMERA, E = window.EDITS, TOOLS = window.TOOLS;
+P.forEach(x => x.h = (x.t + ' ' + x.p + ' ' + x.x + ' ' + TOOLS[x.tool].n + ' ' + x.cat + ' ' + x.m).toLowerCase());
+C.forEach(x => x.h = (x.n + ' ' + x.d + ' ' + x.u + ' ' + x.p + ' ' + x.g + ' ' + x.t).toLowerCase());
+E.forEach(x => { x.hw = x.h; x.h = (x.n + ' ' + x.d + ' ' + x.hw + ' ' + x.u + ' ' + x.g).toLowerCase(); });
+const DATA = { prompts: P, camera: C, editing: E };
+$('#stats').innerHTML = [[P.length, 'prompts'], [C.length, 'camera & direction'], [E.length, 'editing motions'], [Object.keys(TOOLS).length, 'tools']].map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('');
+$('#c-prompts').textContent = P.length; $('#c-camera').textContent = C.length; $('#c-editing').textContent = E.length;
+
+const state = { tab: 'prompts', q: '', f: store.get('f', {}), cat: store.get('cat', {}), shown: 0, list: [] };
+const PAGE = 36;
+const grid = $('#grid');
+
+/* ---------- animation loop: only visible canvases ---------- */
+const vis = new Set();
+const visObs = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); }, { rootMargin: '80px' });
+let paused = store.get('paused', false), last = 0, rr = 0, hoverCv = null, modalOpen = false;
+const t0 = performance.now();
+function paint(cv, t) {
+  const dpr = Math.min(window.devicePixelRatio || 1, cv.id === 'dlgCv' ? 2 : 1.5), w = cv.clientWidth;
+  if (!w) return;
+  const pw = Math.round(w * dpr), ph = Math.round(pw / 1.6);
+  if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+  const c = cv._c || (cv._c = cv.getContext('2d'));
+  c.setTransform(pw / VG.W, 0, 0, ph / VG.H, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  try { VG.draw(c, cv._sp, t + (cv._ph || 0), cv._st || (cv._st = {})); } catch (err) { if (!cv._err) { cv._err = 1; console.error(err, cv._sp); } }
+}
+function tick(now) {
+  requestAnimationFrame(tick);
+  if (now - last < 33) return;
+  last = now;
+  const t = (now - t0) / 1000;
+  if (modalOpen) { paint($('#dlgCv'), t); return; }
+  if (paused) return;
+  const hero = $('#heroCv'); if (vis.has(hero) && !RM) paint(hero, t);
+  const list = [...vis].filter(c => c !== hero);
+  if (RM) { for (const cv of list) if (!cv._drawn || cv === hoverCv) { paint(cv, cv === hoverCv ? t : 2.6); cv._drawn = 1; } return; }
+  const start = performance.now();
+  for (let i = 0; i < list.length; i++) { const cv = list[(rr + i) % list.length]; paint(cv, t); if (performance.now() - start > 22) { rr = (rr + i + 1) % Math.max(1, list.length); return; } }
+}
+requestAnimationFrame(tick);
+const hero = $('#heroCv'); hero._sp = { w: 'city', tod: 'dusk', s: 'storefront', m: 'fpvFly', d: 7 }; visObs.observe(hero);
+if (RM) setTimeout(() => paint(hero, 4), 50);
+
+/* ---------- filters ---------- */
+const CHIPS = {
+  prompts: () => ['All', ...Object.keys(TOOLS)].map(k => [k, k === 'All' ? 'All tools' : TOOLS[k].n, k === 'All' ? P.length : P.filter(x => x.tool === k).length]),
+  camera: () => ['All', ...new Set(C.map(x => x.g))].map(g => [g, g === 'All' ? 'All' : g, g === 'All' ? C.length : C.filter(x => x.g === g).length]),
+  editing: () => ['All', ...new Set(E.map(x => x.g))].map(g => [g, g === 'All' ? 'All' : g, g === 'All' ? E.length : E.filter(x => x.g === g).length])
+};
+function renderChips() {
+  const t = state.tab; if (t === 'workflow') return;
+  const cur = state.f[t] || 'All';
+  $('#chips').innerHTML = CHIPS[t]().map(([k, l, n]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${k === cur}">${esc(l)}<span>${n}</span></button>`).join('');
+  const sel = $('#cat');
+  if (t === 'prompts') { const cats = ['All', ...new Set(P.map(x => x.cat))]; sel.hidden = false; sel.innerHTML = cats.map(c => `<option value="${esc(c)}"${(state.cat.prompts || 'All') === c ? ' selected' : ''}>${c === 'All' ? 'All categories' : esc(c)}</option>`).join(''); }
+  else sel.hidden = true;
+}
+function filtered() {
+  const t = state.tab, f = state.f[t] || 'All', words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  return DATA[t].filter(x => (f === 'All' || (t === 'prompts' ? x.tool === f : x.g === f)) && (t !== 'prompts' || !state.cat.prompts || state.cat.prompts === 'All' || x.cat === state.cat.prompts) && words.every(w => x.h.includes(w)));
+}
+/* ---------- cards ---------- */
+function cardHTML(x, i) {
+  const t = state.tab;
+  if (t === 'prompts') return `<article class="card"><button class="pv" type="button" data-i="${i}" aria-label="Open preview: ${esc(x.t)}"><canvas></canvas></button><div class="cb"><h3>${esc(x.t)}</h3><div class="tg"><span class="t">${esc(TOOLS[x.tool].n)}</span><span>${esc(x.cat)}</span>${x.m ? `<span class="m">${esc(x.m)}</span>` : ''}</div><pre>${esc(x.p)}</pre>${x.x ? `<div class="x">${esc(x.x)}</div>` : ''}<div class="row"><button class="btn cp" type="button" data-i="${i}">Copy prompt</button><button class="btn op" type="button" data-i="${i}">Open</button></div></div></article>`;
+  if (t === 'camera') return `<article class="card"><button class="pv" type="button" data-i="${i}" aria-label="Open preview: ${esc(x.n)}"><canvas></canvas></button><div class="cb"><h3>${esc(x.n)}</h3><div class="tg"><span class="t">${esc(x.g)}</span></div><p>${esc(x.d)}</p><p><b>Use it for</b> ${esc(x.u)}</p><pre>${esc(x.p)}</pre>${x.t ? `<div class="x">${esc(x.t)}</div>` : ''}<div class="row"><button class="btn cp" type="button" data-i="${i}">Copy phrase</button><button class="btn op" type="button" data-i="${i}">Open</button></div></div></article>`;
+  return `<article class="card"><button class="pv" type="button" data-i="${i}" aria-label="Open preview: ${esc(x.n)}"><canvas></canvas></button><div class="cb"><h3>${esc(x.n)}</h3><div class="tg"><span class="t">${esc(x.g)}</span></div><p>${esc(x.d)}</p><p><b>How</b> ${esc(x.hw)}</p><p><b>Good for</b> ${esc(x.u)}</p><div class="row"><button class="btn cp" type="button" data-i="${i}">Copy steps</button><button class="btn op" type="button" data-i="${i}">Open</button></div></div></article>`;
+}
+function copyText(x) { const t = state.tab; return t === 'prompts' ? x.p + (x.x ? '\n\n' + x.x : '') : t === 'camera' ? x.p : `${x.n}: ${x.hw}`; }
+function renderMore() {
+  const from = state.shown, to = Math.min(state.list.length, from + PAGE);
+  const frag = document.createElement('div'); frag.innerHTML = state.list.slice(from, to).map((x, k) => cardHTML(x, from + k)).join('');
+  [...frag.children].forEach((el, k) => { const cv = el.querySelector('canvas'), x = state.list[from + k]; cv._sp = x.v; cv._ph = ((from + k) * 1.37) % 5; visObs.observe(cv); grid.appendChild(el); });
+  state.shown = to;
+  $('#moreBtn').parentElement.hidden = to >= state.list.length;
+  $('#showing').textContent = state.list.length ? `Showing ${to} of ${state.list.length}` : '';
+  if (!state.list.length) grid.innerHTML = `<div class="empty">Nothing matches “${esc(state.q)}”. Try a simpler word, or choose All.</div>`;
+}
+function render() {
+  for (const cv of grid.querySelectorAll('canvas')) { visObs.unobserve(cv); vis.delete(cv); }
+  grid.innerHTML = ''; state.shown = 0; state.list = filtered(); renderMore();
+  const f = state.f.prompts;
+  $('#toolNote').innerHTML = state.tab === 'prompts' && f && f !== 'All' ? `<div class="note"><b>${esc(TOOLS[f].n)}.</b> ${esc(TOOLS[f].note)}</div>` : state.tab === 'prompts' ? `<div class="note"><b>How to use:</b> pick your tool, copy a prompt, swap in your product or place. Short starters for Flow are plain words, not official commands.</div>` : '';
+}
+const moreObs = new IntersectionObserver(es => { if (es[0].isIntersecting && state.shown < state.list.length && state.tab !== 'workflow') renderMore(); }, { rootMargin: '600px' });
+moreObs.observe($('#moreBtn'));
+$('#moreBtn').addEventListener('click', renderMore);
+
+function setTab(t) {
+  if (!DATA[t] && t !== 'workflow') t = 'prompts';
+  state.tab = t; store.set('tab', t);
+  for (const a of document.querySelectorAll('#tabs a')) { if (a.dataset.t === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  const wf = t === 'workflow';
+  $('#workflow').hidden = !wf; grid.hidden = wf; $('#toolsRow').hidden = wf; $('#chips').hidden = wf; $('.meta').hidden = wf; $('#toolNote').hidden = wf;
+  if (wf) { for (const cv of grid.querySelectorAll('canvas')) { visObs.unobserve(cv); vis.delete(cv); } grid.innerHTML = ''; $('#moreBtn').parentElement.hidden = true; return; }
+  $('#q').placeholder = { prompts: 'Search: perfume, FPV, food, orbit…', camera: 'Search: dolly, low angle, 85mm…', editing: 'Search: whip, speed ramp, glitch…' }[t];
+  renderChips(); render();
+}
+window.addEventListener('hashchange', () => setTab(location.hash.slice(1)));
+$('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.f[state.tab] = b.dataset.k; store.set('f', state.f); renderChips(); render(); });
+$('#cat').addEventListener('change', e => { state.cat.prompts = e.target.value; store.set('cat', state.cat); render(); });
+let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim(); render(); }, 140); });
+const pb = $('#pause'); const syncPause = () => { pb.setAttribute('aria-pressed', paused); pb.textContent = paused ? 'Play previews' : 'Pause previews'; };
+pb.addEventListener('click', () => { paused = !paused; store.set('paused', paused); syncPause(); }); syncPause();
+
+/* ---------- copy & modal ---------- */
+async function doCopy(btn, text, pre) {
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+  catch (e) { if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } btn.textContent = 'Selected: press Ctrl/Cmd+C'; }
+  setTimeout(() => { btn.textContent = old; }, 1800);
+}
+const dlg = $('#dlg');
+function openModal(x) {
+  const t = state.tab, cv = $('#dlgCv');
+  cv._sp = x.v; cv._st = {}; cv._err = 0;
+  $('#dlgT').innerHTML = t === 'prompts'
+    ? `<h2 style="font-size:24px">${esc(x.t)}</h2><div class="tg"><span class="t">${esc(TOOLS[x.tool].n)}</span><span>${esc(x.cat)}</span>${x.m ? `<span class="m">${esc(x.m)}</span>` : ''}</div><pre id="dlgPre">${esc(x.p)}</pre>${x.x ? `<div class="x">${esc(x.x)}</div>` : ''}<p style="color:var(--mute);font-size:14px;margin:0">${esc(TOOLS[x.tool].note)}</p><div class="row"><button class="btn cp" type="button" id="dlgCp">Copy prompt</button></div>`
+    : t === 'camera'
+      ? `<h2 style="font-size:24px">${esc(x.n)}</h2><div class="tg"><span class="t">${esc(x.g)}</span></div><p style="margin:0">${esc(x.d)}</p><p style="margin:0;color:var(--mute)"><b style="color:var(--ink)">Use it for</b> ${esc(x.u)}</p><pre id="dlgPre">${esc(x.p)}</pre>${x.t ? `<div class="x">${esc(x.t)}</div>` : ''}<div class="row"><button class="btn cp" type="button" id="dlgCp">Copy phrase</button></div>`
+      : `<h2 style="font-size:24px">${esc(x.n)}</h2><div class="tg"><span class="t">${esc(x.g)}</span></div><p style="margin:0">${esc(x.d)}</p><pre id="dlgPre">${esc(x.hw)}</pre><p style="margin:0;color:var(--mute)"><b style="color:var(--ink)">Good for</b> ${esc(x.u)}</p><div class="row"><button class="btn cp" type="button" id="dlgCp">Copy steps</button></div>`;
+  $('#dlgCp').addEventListener('click', e => doCopy(e.currentTarget, copyText(x), $('#dlgPre')));
+  modalOpen = true; dlg.showModal();
+}
+dlg.addEventListener('close', () => { modalOpen = false; });
+$('#dlgX').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+grid.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const x = state.list[+b.dataset.i]; if (!x) return;
+  if (b.classList.contains('cp')) doCopy(b, copyText(x), b.closest('.card').querySelector('pre'));
+  else openModal(x);
+});
+grid.addEventListener('pointerover', e => { const cv = e.target.closest('.pv')?.querySelector('canvas'); if (cv) hoverCv = cv; });
+setTab(location.hash.slice(1) || store.get('tab', 'prompts'));
+}
+</script>
+</body>
+</html>
